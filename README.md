@@ -1,6 +1,16 @@
 # Hyprland + Noctalia Dotfiles
 
-Modular Hyprland (Lua) configuration paired with [Noctalia Shell](https://github.com/noctalia-dev/noctalia), Ghostty, and KWallet secret portal integration for Arch / CachyOS.
+Modular Hyprland (Lua) configuration paired with [Noctalia Shell](https://github.com/noctalia-dev/noctalia), Ghostty, Vicinae, Starship, Fastfetch, Zathura, and KWallet secret portal integration for Arch / CachyOS.
+
+## Showcase
+
+| Desktop & Noctalia Bar | Ghostty, Fastfetch & Starship |
+| :---: | :---: |
+| ![Desktop](assets/desktop.png) | ![Terminal](assets/terminal.png) |
+
+| Vicinae Launcher | Tiled Workflow (Helium + Cava + Kopuz) |
+| :---: | :---: |
+| ![Launcher](assets/launcher.png) | ![Tiling](assets/tiling.png) |
 
 ## Structure
 
