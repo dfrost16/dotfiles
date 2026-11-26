@@ -1,0 +1,16 @@
+# Zathura Configuration
+
+# Fit page width by default (fixes tiny centered pages on widescreen/HiDPI)
+set adjust-open "width"
+
+# Larger statusbar font for 2x HiDPI
+set font "JetBrainsMono Nerd Font 11"
+
+# Copy highlighted text directly to Wayland clipboard
+set selection-clipboard clipboard
+
+# Smooth scrolling & padding
+set scroll-step 60
+set page-padding 8
+set window-title-basename true
+set statusbar-home-tilde true

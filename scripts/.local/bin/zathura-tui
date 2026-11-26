@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Search custom path if given, otherwise default document folders
+if [[ $# -gt 0 ]]; then
+    SEARCH_DIRS=("$@")
+else
+    SEARCH_DIRS=()
+    for d in "$HOME/Documents" "$HOME/Downloads" "$HOME/Books" "$PWD"; do
+        [[ -d "$d" ]] && SEARCH_DIRS+=("$d")
+    done
+fi
+
+PREVIEW_CMD='
+f={}
+echo "── File ──────────────────────────────────────────"
+ls -lh "$f" | awk "{printf \"Size: %s  Modified: %s %s %s\n\", \$5, \$6, \$7, \$8}"
+case "${f,,}" in
+    *.pdf)
+        echo ""
+        echo "── PDF Info ──────────────────────────────────────"
+        pdfinfo "$f" 2>/dev/null | grep -E "^(Title|Author|Subject|Pages|Page size):" || true
+        echo ""
+        echo "── First Page Preview ────────────────────────────"
+        pdftotext -f 1 -l 1 "$f" - 2>/dev/null | head -n 25
+        ;;
+    *)
+        echo ""
+        file -b "$f"
+        ;;
+esac
+'
+
+mapfile -t SELECTED < <(
+    fd -t f -e pdf -e epub -e djvu -e cbz -e cbr . "${SEARCH_DIRS[@]}" 2>/dev/null \
+    | sort -u \
+    | fzf --multi \
+          --prompt="󰂺 Zathura > " \
+          --header="Enter: open  |  Tab: multi-select  |  Ctrl-/: toggle preview" \
+          --preview="$PREVIEW_CMD" \
+          --preview-window="right:50%:wrap" \
+          --bind="ctrl-/:toggle-preview" \
+          --height=90% \
+          --layout=reverse \
+          --border=rounded
+)
+
+[[ ${#SELECTED[@]} -eq 0 ]] && exit 0
+
+for file in "${SELECTED[@]}"; do
+    setsid -f zathura "$file" >/dev/null 2>&1
+done

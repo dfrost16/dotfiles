@@ -1,0 +1,15 @@
+hyprland
+noctalia
+ghostty
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+polkit-kde-agent
+wl-clipboard
+cliphist
+grim
+slurp
+satty
+starship
+fastfetch
+brightnessctl
+qt6ct

@@ -1,0 +1,45 @@
+# Sleek Floating Noctalia Bar + 12h Clock
+
+[bar.default]
+enabled = true
+position = "top"
+layer = "top"
+thickness = 34
+margin_edge = 6
+margin_ends = 12
+padding = 10
+widget_spacing = 8
+background_opacity = 0.72
+compositor_blur = true
+border_width = 1.0
+border = "outline_variant"
+radius = 14
+radius_top_left = 14
+radius_top_right = 14
+radius_bottom_left = 14
+radius_bottom_right = 14
+capsule = true
+capsule_opacity = 0.55
+capsule_padding = 8.0
+capsule_thickness = 0.78
+font_scale = 1.05
+font_weight = 600
+hover_highlight = true
+reserve_space = true
+
+start = [ "workspaces", "active_window" ]
+center = [ "clock_12h" ]
+end = [
+    "tray",
+    "notifications",
+    "network",
+    "bluetooth",
+    "volume",
+    "battery",
+    "control-center",
+    "session",
+]
+
+[widget.clock_12h]
+type = "clock"
+format = "{:%I:%M %p  ·  %a %d %b}"
