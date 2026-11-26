@@ -17,6 +17,10 @@ hl.config({
     master = {
         new_status = "master",
     },
+    scrolling = {
+        fullscreen_on_one_column = true,
+        column_width = 0.5,
+    },
     misc = {
         force_default_wallpaper = 0,
         disable_hyprland_logo = true,
@@ -29,8 +33,9 @@ hl.config({
     },
 })
 
+-- 3-finger horizontal: switch workspaces
 hl.gesture({
-    fingers = 3,
+    fingers   = 3,
     direction = "horizontal",
-    action = "workspace",
+    action    = "workspace",
 })

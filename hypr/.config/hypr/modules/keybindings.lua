@@ -18,8 +18,8 @@ hl.bind(mainMod .. " + V",      hl.dsp.exec_cmd("cliphist list | noctalia dmenu 
 
 -- ── Screenshots (save + clipboard + Satty annotate) ────────────
 hl.bind("Print",                  hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh full"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh region"))
-hl.bind(mainMod .. " + ALT + S",   hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh edit"))
+hl.bind(mainMod .. " + Print",    hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh edit"))
+hl.bind("ALT + S",                hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh window"))
 
 -- ── Window Management ──────────────────────────────────────────
 hl.bind(mainMod .. " + Q",        hl.dsp.window.close())

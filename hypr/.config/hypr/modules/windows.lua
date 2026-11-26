@@ -59,6 +59,13 @@ hl.window_rule({
 })
 
 hl.window_rule({
+    name   = "float-satty",
+    match  = { class = "^(com\\.gabm\\.satty|satty)$" },
+    float  = true,
+    center = true,
+})
+
+hl.window_rule({
     name  = "float-file-dialogs",
     match = { title = "^(Open File|Save File|Select a File|Confirm to replace files|File Operation Progress)$" },
     float = true,

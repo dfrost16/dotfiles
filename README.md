@@ -38,7 +38,7 @@ cd ~/dotfiles
 | `SUPER + L` | Lock screen |
 | `SUPER + Esc` | Session / Power menu |
 | `Print` | Fullscreen screenshot (save + clipboard) |
-| `SUPER + Shift + S` | Region screenshot (save + clipboard) |
-| `SUPER + Alt + S` | Region screenshot + annotate in Satty |
+| `SUPER + Print` | Region screenshot + annotate in Satty |
+| `ALT + S` | Active window screenshot (save + clipboard) |
 | `SUPER + Q` | Close window |
 | `SUPER + Ctrl + Q` | Exit Hyprland |
